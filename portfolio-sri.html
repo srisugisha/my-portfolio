@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sri Sugisha K – AI & ML Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#2563EB;
+  --secondary:#06B6D4;
+  --bg:#FFFFFF;
+  --bg2:#F0F6FF;
+  --bg3:#E8F4FD;
+  --text:#111827;
+  --text2:#4B5563;
+  --text3:#6B7280;
+  --glass:rgba(255,255,255,0.7);
+  --shadow:0 4px 32px rgba(37,99,235,0.10);
+  --shadow2:0 8px 48px rgba(37,99,235,0.15);
+  --radius:18px;
+  --radius2:12px;
+  --transition:0.35s cubic-bezier(.4,0,.2,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;}
+h1,h2,h3,h4,h5{font-family:'Syne',sans-serif;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:#f1f5f9;}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--primary),var(--secondary));border-radius:10px;}
+
+/* LOADING */
+#loader{position:fixed;inset:0;z-index:9999;background:#fff;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;transition:opacity 0.6s,visibility 0.6s;}
+#loader.done{opacity:0;visibility:hidden;}
+.loader-ring{width:60px;height:60px;border-radius:50%;border:3px solid #e5e7eb;border-top-color:var(--primary);border-right-color:var(--secondary);animation:spin 0.9s linear infinite;}
+.loader-text{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;background:linear-gradient(90deg,var(--primary),var(--secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 5%;height:68px;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.85);backdrop-filter:blur(16px);border-bottom:1px solid rgba(37,99,235,0.08);transition:box-shadow var(--transition);}
+nav.scrolled{box-shadow:0 2px 32px rgba(37,99,235,0.10);}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;background:linear-gradient(90deg,var(--primary),var(--secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none;}
+.nav-links{display:flex;gap:32px;list-style:none;}
+.nav-links a{font-size:0.92rem;font-weight:500;color:var(--text2);text-decoration:none;transition:color var(--transition);position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:2px;background:linear-gradient(90deg,var(--primary),var(--secondary));border-radius:2px;transition:width var(--transition);}
+.nav-links a:hover{color:var(--primary);}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{background:linear-gradient(90deg,var(--primary),var(--secondary));color:#fff;border:none;padding:9px 22px;border-radius:30px;font-family:'Syne',sans-serif;font-weight:600;font-size:0.88rem;cursor:pointer;text-decoration:none;transition:transform var(--transition),box-shadow var(--transition);}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(37,99,235,0.35);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.hamburger span{width:24px;height:2px;background:var(--primary);border-radius:2px;transition:all 0.3s;}
+.mobile-menu{display:none;position:fixed;top:68px;left:0;right:0;background:rgba(255,255,255,0.97);backdrop-filter:blur(16px);padding:20px 5%;flex-direction:column;gap:16px;border-bottom:1px solid rgba(37,99,235,0.08);z-index:999;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{font-size:1rem;font-weight:500;color:var(--text);text-decoration:none;padding:8px 0;border-bottom:1px solid #f1f5f9;}
+
+/* SECTION WRAPPERS */
+section{padding:100px 5%;}
+.section-label{display:inline-flex;align-items:center;gap:8px;font-size:0.8rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--primary);background:rgba(37,99,235,0.08);padding:6px 16px;border-radius:30px;margin-bottom:16px;}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;color:var(--text);line-height:1.15;margin-bottom:12px;}
+.section-title span{background:linear-gradient(90deg,var(--primary),var(--secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.section-sub{font-size:1rem;color:var(--text2);max-width:540px;line-height:1.7;}
+
+/* REVEAL ANIMATIONS */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:none;}
+.reveal-left{opacity:0;transform:translateX(-40px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal-left.visible{opacity:1;transform:none;}
+.reveal-right{opacity:0;transform:translateX(40px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal-right.visible{opacity:1;transform:none;}
+
+/* ===== HERO ===== */
+#hero{min-height:100vh;padding:120px 5% 80px;display:flex;align-items:center;position:relative;overflow:hidden;background:#fff;}
+#particles-canvas{position:absolute;inset:0;pointer-events:none;z-index:0;}
+.hero-bg-blob{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(37,99,235,0.07) 0%,transparent 70%);top:-200px;right:-200px;pointer-events:none;}
+.hero-bg-blob2{position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(6,182,212,0.06) 0%,transparent 70%);bottom:-100px;left:-100px;pointer-events:none;}
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;max-width:1200px;margin:0 auto;width:100%;}
+.hero-content{display:flex;flex-direction:column;gap:20px;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(37,99,235,0.07);border:1px solid rgba(37,99,235,0.15);border-radius:30px;padding:7px 16px;font-size:0.82rem;font-weight:600;color:var(--primary);width:fit-content;}
+.hero-badge-dot{width:7px;height:7px;background:var(--secondary);border-radius:50%;animation:pulse 1.5s ease-in-out infinite;}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.4);opacity:0.7;}}
+.hero-name{font-family:'Syne',sans-serif;font-size:clamp(2.2rem,5.5vw,4rem);font-weight:800;line-height:1.1;color:var(--text);}
+.hero-name span{background:linear-gradient(90deg,var(--primary),var(--secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero-typing-wrap{display:flex;align-items:center;gap:10px;font-size:1.2rem;font-weight:500;color:var(--text2);min-height:34px;}
+.hero-typing{color:var(--primary);font-weight:700;}
+.cursor{display:inline-block;width:2px;height:1.2em;background:var(--primary);margin-left:2px;animation:blink 0.8s step-end infinite;vertical-align:text-bottom;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+.hero-desc{font-size:1rem;color:var(--text2);line-height:1.75;max-width:480px;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-primary{background:linear-gradient(90deg,var(--primary),var(--secondary));color:#fff;text-decoration:none;padding:13px 28px;border-radius:30px;font-family:'Syne',sans-serif;font-weight:700;font-size:0.92rem;transition:transform var(--transition),box-shadow var(--transition);display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(37,99,235,0.35);}
+.btn-secondary{background:transparent;color:var(--primary);text-decoration:none;padding:12px 26px;border-radius:30px;font-family:'Syne',sans-serif;font-weight:700;font-size:0.92rem;border:2px solid var(--primary);transition:all var(--transition);display:inline-flex;align-items:center;gap:8px;cursor:pointer;}
+.btn-secondary:hover{background:var(--primary);color:#fff;transform:translateY(-3px);}
+.btn-ghost{background:transparent;color:var(--text2);text-decoration:none;padding:12px 26px;border-radius:30px;font-family:'Syne',sans-serif;font-weight:700;font-size:0.92rem;border:2px solid #e5e7eb;transition:all var(--transition);display:inline-flex;align-items:center;gap:8px;cursor:pointer;}
+.btn-ghost:hover{border-color:var(--secondary);color:var(--secondary);transform:translateY(-3px);}
+.hero-socials{display:flex;gap:14px;align-items:center;}
+.social-link{width:40px;height:40px;border-radius:50%;border:1.5px solid #e5e7eb;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--text2);font-size:0.9rem;transition:all var(--transition);}
+.social-link:hover{background:var(--primary);color:#fff;border-color:var(--primary);transform:translateY(-3px);}
+.hero-avatar-wrap{position:relative;display:flex;align-items:center;justify-content:center;}
+.hero-avatar-glow{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(37,99,235,0.12) 0%,rgba(6,182,212,0.08) 50%,transparent 70%);}
+.hero-avatar-ring{position:absolute;width:380px;height:380px;border-radius:50%;border:2px dashed rgba(37,99,235,0.15);animation:rotateRing 20s linear infinite;}
+.hero-avatar-ring2{position:absolute;width:320px;height:320px;border-radius:50%;border:1.5px dashed rgba(6,182,212,0.15);animation:rotateRing 15s linear infinite reverse;}
+@keyframes rotateRing{to{transform:rotate(360deg);}}
+.avatar-card{position:relative;width:300px;height:380px;border-radius:30px;overflow:hidden;box-shadow:0 20px 60px rgba(37,99,235,0.18);background:linear-gradient(135deg,#e8f4fd 0%,#dbeafe 40%,#cffafe 100%);}
+.avatar-svg{width:100%;height:100%;}
+
+/* floating badges */
+.float-badge{position:absolute;background:rgba(255,255,255,0.92);backdrop-filter:blur(10px);border-radius:12px;padding:8px 14px;box-shadow:0 4px 20px rgba(37,99,235,0.15);display:flex;align-items:center;gap:8px;font-size:0.8rem;font-weight:700;color:var(--text);white-space:nowrap;border:1px solid rgba(255,255,255,0.8);}
+.float-badge svg{flex-shrink:0;}
+.fb1{top:10%;left:-30px;animation:floatA 4s ease-in-out infinite;}
+.fb2{bottom:15%;right:-20px;animation:floatB 4.5s ease-in-out infinite;}
+.fb3{top:55%;left:-40px;animation:floatA 3.5s ease-in-out infinite 1s;}
+@keyframes floatA{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+@keyframes floatB{0%,100%{transform:translateY(0);}50%{transform:translateY(8px);}}
+
+/* ===== ABOUT ===== */
+#about{background:var(--bg2);}
+.about-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:start;max-width:1200px;margin:0 auto;}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px;}
+.stat-card{background:var(--glass);backdrop-filter:blur(12px);border:1px solid rgba(37,99,235,0.1);border-radius:var(--radius2);padding:20px;text-align:center;transition:all var(--transition);}
+.stat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+.stat-num{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;background:linear-gradient(90deg,var(--primary),var(--secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.stat-label{font-size:0.82rem;color:var(--text3);font-weight:500;margin-top:2px;}
+.about-card{background:var(--glass);backdrop-filter:blur(12px);border:1px solid rgba(37,99,235,0.1);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow);}
+.edu-item{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-bottom:1px solid rgba(37,99,235,0.07);}
+.edu-item:last-child{border-bottom:none;padding-bottom:0;}
+.edu-icon{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,rgba(37,99,235,0.12),rgba(6,182,212,0.12));display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.edu-info h4{font-family:'Syne',sans-serif;font-size:0.95rem;font-weight:700;color:var(--text);}
+.edu-info p{font-size:0.85rem;color:var(--text2);margin-top:2px;}
+.edu-info span{font-size:0.78rem;color:var(--primary);font-weight:600;background:rgba(37,99,235,0.07);padding:2px 10px;border-radius:20px;display:inline-block;margin-top:6px;}
+
+/* ===== SKILLS ===== */
+#skills{background:#fff;}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px;max-width:1200px;margin:0 auto;}
+.skill-category{background:var(--glass);backdrop-filter:blur(12px);border:1px solid rgba(37,99,235,0.1);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);transition:all var(--transition);}
+.skill-category:hover{transform:translateY(-6px);box-shadow:var(--shadow2);}
+.skill-cat-header{display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+.skill-cat-icon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;}
+.skill-cat-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--text);}
+.skill-tags{display:flex;flex-wrap:wrap;gap:8px;}
+.skill-tag{background:rgba(37,99,235,0.07);color:var(--primary);padding:6px 14px;border-radius:20px;font-size:0.82rem;font-weight:600;transition:all var(--transition);cursor:default;}
+.skill-tag:hover{background:var(--primary);color:#fff;transform:translateY(-2px);}
+
+/* ===== INTERNSHIP ===== */
+#internship{background:var(--bg2);}
+.timeline{position:relative;max-width:900px;margin:0 auto;}
+.timeline::before{content:'';position:absolute;left:32px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--primary),var(--secondary));border-radius:2px;}
+.timeline-item{position:relative;padding-left:80px;padding-bottom:48px;}
+.timeline-item:last-child{padding-bottom:0;}
+.timeline-dot{position:absolute;left:22px;top:8px;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--secondary));border:3px solid #fff;box-shadow:0 0 0 4px rgba(37,99,235,0.15);}
+.timeline-card{background:var(--glass);backdrop-filter:blur(12px);border:1px solid rgba(37,99,235,0.1);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);transition:all var(--transition);}
+.timeline-card:hover{transform:translateX(6px);box-shadow:var(--shadow2);}
+.timeline-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px;}
+.timeline-title{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:700;color:var(--text);}
+.timeline-company{font-size:0.9rem;color:var(--primary);font-weight:600;margin-top:2px;}
+.timeline-date{font-size:0.8rem;font-weight:600;color:var(--text3);background:rgba(37,99,235,0.07);padding:4px 12px;border-radius:20px;white-space:nowrap;}
+.timeline-list{list-style:none;margin-top:12px;}
+.timeline-list li{display:flex;gap:10px;align-items:flex-start;font-size:0.9rem;color:var(--text2);padding:5px 0;line-height:1.5;}
+.timeline-list li::before{content:'▸';color:var(--secondary);font-size:0.8rem;margin-top:3px;flex-shrink:0;}
+
+/* ===== PROJECTS ===== */
+#projects{background:#fff;}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:28px;max-width:1200px;margin:0 auto;}
+.project-card{background:var(--glass);backdrop-filter:blur(12px);border:1px solid rgba(37,99,235,0.1);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:all var(--transition);position:relative;}
+.project-card:hover{transform:translateY(-8px);box-shadow:var(--shadow2);}
+.project-card-top{padding:28px 28px 0;}
+.project-card-banner{width:100%;height:160px;border-radius:12px;margin-bottom:20px;overflow:hidden;position:relative;}
+.project-tech-badge{position:absolute;top:12px;right:12px;background:rgba(255,255,255,0.92);backdrop-filter:blur(8px);border-radius:8px;padding:5px 12px;font-size:0.78rem;font-weight:700;color:var(--primary);}
+.project-card-body{padding:0 28px 28px;}
+.project-title{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:8px;}
+.project-desc{font-size:0.88rem;color:var(--text2);line-height:1.65;margin-bottom:14px;}
+.project-features{display:flex;flex-wrap:wrap;gap:6px;}
+.project-feature{background:rgba(6,182,212,0.08);color:var(--secondary);font-size:0.76rem;font-weight:600;padding:4px 10px;border-radius:12px;}
+
+/* ===== CERTIFICATIONS ===== */
+#certifications{background:var(--bg2);}
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;max-width:1200px;margin:0 auto;}
+.cert-card{background:var(--glass);backdrop-filter:blur(12px);border:1px solid rgba(37,99,235,0.1);border-radius:var(--radius2);padding:24px;box-shadow:var(--shadow);text-align:center;transition:all var(--transition);}
+.cert-card:hover{transform:translateY(-6px);box-shadow:var(--shadow2);border-color:rgba(37,99,235,0.25);}
+.cert-icon{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,rgba(37,99,235,0.12),rgba(6,182,212,0.12));display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:1.6rem;}
+.cert-name{font-family:'Syne',sans-serif;font-size:0.95rem;font-weight:700;color:var(--text);}
+.cert-provider{font-size:0.8rem;color:var(--text3);margin-top:4px;}
+
+/* ===== ACHIEVEMENTS ===== */
+#achievements{background:linear-gradient(135deg,#f0f6ff,#e8f4fd);}
+.achievements-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;max-width:1000px;margin:0 auto;}
+.ach-card{background:#fff;border-radius:var(--radius);padding:32px 24px;text-align:center;box-shadow:var(--shadow);border:1px solid rgba(37,99,235,0.08);transition:all var(--transition);}
+.ach-card:hover{transform:translateY(-6px);box-shadow:var(--shadow2);}
+.ach-num{font-family:'Syne',sans-serif;font-size:2.6rem;font-weight:800;background:linear-gradient(90deg,var(--primary),var(--secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;}
+.ach-label{font-size:0.88rem;font-weight:600;color:var(--text2);margin-top:8px;line-height:1.4;}
+.ach-icon{font-size:2rem;margin-bottom:10px;}
+
+
+
+/* ===== CONTACT ===== */
+#contact{background:var(--bg2);}
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:48px;max-width:1100px;margin:0 auto;align-items:start;}
+.contact-info{display:flex;flex-direction:column;gap:20px;}
+.contact-info-item{display:flex;gap:14px;align-items:flex-start;}
+.contact-info-icon{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,rgba(37,99,235,0.1),rgba(6,182,212,0.1));display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.contact-info-text h4{font-family:'Syne',sans-serif;font-size:0.9rem;font-weight:700;color:var(--text);}
+.contact-info-text a,
+.contact-info-text span{font-size:0.87rem;color:var(--text2);text-decoration:none;transition:color var(--transition);}
+.contact-info-text a:hover{color:var(--primary);}
+.contact-form{background:var(--glass);backdrop-filter:blur(12px);border:1px solid rgba(37,99,235,0.1);border-radius:var(--radius);padding:36px;box-shadow:var(--shadow);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;}
+.form-group label{font-size:0.82rem;font-weight:600;color:var(--text2);}
+.form-group input,
+.form-group textarea,
+.form-group select{padding:12px 16px;border:1.5px solid #e5e7eb;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:0.9rem;color:var(--text);background:#fff;transition:border-color var(--transition),box-shadow var(--transition);outline:none;resize:none;}
+.form-group input:focus,
+.form-group textarea:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(37,99,235,0.08);}
+.form-success{text-align:center;padding:20px;color:var(--primary);font-weight:600;font-size:0.95rem;display:none;}
+
+/* ===== FOOTER ===== */
+footer{background:var(--text);color:#fff;padding:60px 5% 30px;}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:48px;max-width:1200px;margin:0 auto;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,0.08);}
+.footer-brand p{font-size:0.88rem;color:rgba(255,255,255,0.55);line-height:1.7;margin-top:12px;max-width:260px;}
+.footer-socials{display:flex;gap:12px;margin-top:16px;}
+.footer-social{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;text-decoration:none;color:rgba(255,255,255,0.6);font-size:0.85rem;transition:all var(--transition);}
+.footer-social:hover{background:var(--primary);color:#fff;}
+.footer-col h4{font-family:'Syne',sans-serif;font-size:0.92rem;font-weight:700;color:#fff;margin-bottom:16px;}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.footer-links a{font-size:0.87rem;color:rgba(255,255,255,0.55);text-decoration:none;transition:color var(--transition);}
+.footer-links a:hover{color:var(--secondary);}
+.footer-bottom{text-align:center;padding-top:28px;font-size:0.82rem;color:rgba(255,255,255,0.35);max-width:1200px;margin:0 auto;}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:40px;}
+  .hero-avatar-wrap{order:-1;}
+  .about-grid{grid-template-columns:1fr;}
+
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:768px){
+  section{padding:80px 5%;}
+  .nav-links,.nav-cta{display:none;}
+  .hamburger{display:flex;}
+  .hero-btns{flex-direction:column;}
+  .btn-primary,.btn-secondary,.btn-ghost{width:fit-content;}
+  .projects-grid{grid-template-columns:1fr;}
+  .skills-grid{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+  .achievements-grid{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr;}
+  .avatar-card{width:240px;height:300px;}
+  .hero-avatar-glow{width:300px;height:300px;}
+  .hero-avatar-ring{width:280px;height:280px;}
+  .hero-avatar-ring2{width:240px;height:240px;}
+  .fb1,.fb2,.fb3{display:none;}
+}
+@media(max-width:480px){
+  .achievements-grid{grid-template-columns:1fr 1fr;}
+  .certs-grid{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-ring"></div>
+  <div class="loader-text">Sri Sugisha K</div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">SS</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#internship">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:Sugisha31@gmail.com" class="nav-cta">Hire Me</a>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#skills" onclick="closeMenu()">Skills</a>
+  <a href="#internship" onclick="closeMenu()">Experience</a>
+  <a href="#projects" onclick="closeMenu()">Projects</a>
+  <a href="#certifications" onclick="closeMenu()">Certifications</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="particles-canvas"></canvas>
+  <div class="hero-bg-blob"></div>
+  <div class="hero-bg-blob2"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Available for Opportunities
+      </div>
+      <h1 class="hero-name">Sri Sugisha <span>K</span></h1>
+      <div class="hero-typing-wrap">
+        <span>I'm a&nbsp;</span>
+        <span class="hero-typing" id="typingText"></span>
+        <span class="cursor"></span>
+      </div>
+      <p class="hero-desc">Passionate Artificial Intelligence and Machine Learning student focused on building intelligent systems, full-stack applications, and real-world AI solutions.</p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          View Projects
+        </a>
+        <a href="mailto:Sugisha31@gmail.com" class="btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download Resume
+        </a>
+        <a href="#contact" class="btn-ghost">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Contact Me
+        </a>
+      </div>
+      <div class="hero-socials">
+        <a href="https://www.linkedin.com/in/sri-sugisha/" target="_blank" rel="noopener" class="social-link" title="LinkedIn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="https://github.com/srisugisha" target="_blank" rel="noopener" class="social-link" title="GitHub">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        </a>
+        <a href="https://leetcode.com/u/sri_sugisha_/" target="_blank" rel="noopener" class="social-link" title="LeetCode">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M16.102 17.93l-2.697 2.607c-.466.467-1.111.662-1.823.662s-1.357-.195-1.823-.662l-4.832-4.832c-.467-.467-.702-1.15-.702-1.863s.235-1.357.702-1.824l4.917-4.917c.467-.466 1.111-.666 1.823-.666s1.357.2 1.823.666l2.697 2.606c.514.515 1.365.497 1.9-.038.535-.536.553-1.387.039-1.901l-2.609-2.519c-.93-.93-2.143-1.44-3.429-1.44-1.286 0-2.5.51-3.43 1.44l-4.917 4.916C.412 10.455 0 11.6 0 12.887c0 1.286.412 2.43 1.163 3.181l4.916 4.917C7.01 21.95 8.155 22.4 9.44 22.4c1.287 0 2.431-.45 3.181-1.201l2.697-2.607c.514-.514.496-1.365-.039-1.9s-1.386-.553-1.9-.039l-.002-.002zm2.984-7.158c.514-.515.496-1.366-.039-1.9-.535-.536-1.386-.553-1.9-.039l-3.128 3.1-.001.001c-.515.514-.497 1.365.038 1.9.535.535 1.386.552 1.9.038l3.13-3.1z"/></svg>
+        </a>
+        <a href="mailto:Sugisha31@gmail.com" class="social-link" title="Email">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </a>
+        <a href="tel:+919345448802" class="social-link" title="Phone">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.59 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.37a16 16 0 0 0 6 6l1.06-1.06a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </a>
+      </div>
+    </div>
+    <!-- AVATAR -->
+    <div class="hero-avatar-wrap reveal-right">
+      <div class="hero-avatar-glow"></div>
+      <div class="hero-avatar-ring"></div>
+      <div class="hero-avatar-ring2"></div>
+      <div class="avatar-card">
+        <svg class="avatar-svg" viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="avBg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#EEF4FF"/>
+              <stop offset="60%" style="stop-color:#E0EEFF"/>
+              <stop offset="100%" style="stop-color:#D0EEFF"/>
+            </linearGradient>
+            <linearGradient id="avSkin" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#F5C5A3"/>
+              <stop offset="100%" style="stop-color:#E8A882"/>
+            </linearGradient>
+            <linearGradient id="avSkinDark" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#E8A882"/>
+              <stop offset="100%" style="stop-color:#D4895F"/>
+            </linearGradient>
+            <linearGradient id="avHair" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#1C0A00"/>
+              <stop offset="100%" style="stop-color:#3B1A00"/>
+            </linearGradient>
+            <linearGradient id="avShirt" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#2563EB"/>
+              <stop offset="100%" style="stop-color:#1E40AF"/>
+            </linearGradient>
+            <linearGradient id="avLaptop" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#2D3748"/>
+              <stop offset="100%" style="stop-color:#1A202C"/>
+            </linearGradient>
+            <linearGradient id="avScreen" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#0F1729"/>
+              <stop offset="100%" style="stop-color:#1A2744"/>
+            </linearGradient>
+            <linearGradient id="avGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" style="stop-color:#2563EB;stop-opacity:0"/>
+              <stop offset="50%" style="stop-color:#06B6D4;stop-opacity:0.6"/>
+              <stop offset="100%" style="stop-color:#2563EB;stop-opacity:0"/>
+            </linearGradient>
+            <radialGradient id="avFaceLight" cx="40%" cy="35%" r="60%">
+              <stop offset="0%" style="stop-color:#FDDCC4"/>
+              <stop offset="100%" style="stop-color:#F0AA7A"/>
+            </radialGradient>
+            <filter id="avShadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#2563EB" flood-opacity="0.15"/>
+            </filter>
+            <filter id="avGlowF">
+              <feGaussianBlur stdDeviation="2.5" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <clipPath id="avCard"><rect width="300" height="400" rx="0"/></clipPath>
+          </defs>
+
+          <g clip-path="url(#avCard)">
+          <!-- BG -->
+          <rect width="300" height="400" fill="url(#avBg)"/>
+
+          <!-- BG grid -->
+          <g stroke="rgba(37,99,235,0.05)" stroke-width="1" fill="none">
+            <line x1="0" y1="50" x2="300" y2="50"/>
+            <line x1="0" y1="100" x2="300" y2="100"/>
+            <line x1="0" y1="150" x2="300" y2="150"/>
+            <line x1="0" y1="200" x2="300" y2="200"/>
+            <line x1="0" y1="250" x2="300" y2="250"/>
+            <line x1="0" y1="300" x2="300" y2="300"/>
+            <line x1="0" y1="350" x2="300" y2="350"/>
+            <line x1="50" y1="0" x2="50" y2="400"/>
+            <line x1="100" y1="0" x2="100" y2="400"/>
+            <line x1="150" y1="0" x2="150" y2="400"/>
+            <line x1="200" y1="0" x2="200" y2="400"/>
+            <line x1="250" y1="0" x2="250" y2="400"/>
+          </g>
+
+          <!-- BG orb glow top-right -->
+          <ellipse cx="260" cy="60" rx="80" ry="80" fill="rgba(37,99,235,0.06)"/>
+          <!-- BG orb glow bottom-left -->
+          <ellipse cx="40" cy="360" rx="60" ry="60" fill="rgba(6,182,212,0.07)"/>
+
+          <!-- ── BODY ── -->
+          <!-- Torso / shirt -->
+          <path d="M60,400 L60,270 Q80,245 150,238 Q220,245 240,270 L240,400 Z" fill="url(#avShirt)"/>
+
+          <!-- Shirt collar V-neck -->
+          <path d="M122,245 L150,282 L178,245" stroke="rgba(255,255,255,0.35)" stroke-width="2" fill="none" stroke-linejoin="round"/>
+
+          <!-- Shirt highlight -->
+          <path d="M85,280 Q100,260 122,252" stroke="rgba(255,255,255,0.12)" stroke-width="8" fill="none" stroke-linecap="round"/>
+
+          <!-- Left arm -->
+          <path d="M60,270 Q30,295 25,345 Q22,360 35,362 Q50,363 55,348 Q58,320 68,298 Z" fill="url(#avShirt)"/>
+          <!-- Right arm -->
+          <path d="M240,270 Q270,295 275,345 Q278,360 265,362 Q250,363 245,348 Q242,320 232,298 Z" fill="url(#avShirt)"/>
+
+          <!-- Left hand -->
+          <ellipse cx="31" cy="367" rx="14" ry="11" fill="url(#avSkin)" transform="rotate(-10,31,367)"/>
+          <!-- Right hand -->
+          <ellipse cx="269" cy="367" rx="14" ry="11" fill="url(#avSkin)" transform="rotate(10,269,367)"/>
+
+          <!-- ── NECK ── -->
+          <rect x="133" y="212" width="34" height="38" rx="10" fill="url(#avSkin)"/>
+          <!-- Neck shadow -->
+          <rect x="133" y="230" width="34" height="12" rx="5" fill="rgba(0,0,0,0.06)"/>
+
+          <!-- ── HEAD ── -->
+          <!-- Head base -->
+          <ellipse cx="150" cy="160" rx="68" ry="74" fill="url(#avFaceLight)"/>
+
+          <!-- ── HAIR ── -->
+          <!-- Hair back layer -->
+          <ellipse cx="150" cy="108" rx="73" ry="52" fill="url(#avHair)"/>
+          <!-- Left hair drape -->
+          <path d="M84,150 Q62,185 65,245 Q68,262 82,258 Q90,230 88,190 Q88,170 90,155 Z" fill="url(#avHair)"/>
+          <!-- Right hair drape -->
+          <path d="M216,150 Q238,185 235,245 Q232,262 218,258 Q210,230 212,190 Q212,170 210,155 Z" fill="url(#avHair)"/>
+          <!-- Hair top shape -->
+          <path d="M83,118 Q90,78 150,72 Q210,78 217,118 Q200,90 150,88 Q100,90 83,118 Z" fill="url(#avHair)"/>
+          <!-- Centre parting subtle highlight -->
+          <path d="M150,72 L150,105" stroke="rgba(255,200,150,0.12)" stroke-width="3" stroke-linecap="round"/>
+          <!-- Hair volume highlights -->
+          <path d="M95,100 Q100,84 115,78" stroke="rgba(100,60,20,0.25)" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M205,100 Q200,84 185,78" stroke="rgba(100,60,20,0.25)" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+          <!-- ── EARS ── -->
+          <ellipse cx="83" cy="163" rx="9" ry="11" fill="url(#avSkin)"/>
+          <ellipse cx="217" cy="163" rx="9" ry="11" fill="url(#avSkin)"/>
+          <!-- Inner ear -->
+          <ellipse cx="83" cy="163" rx="5" ry="7" fill="url(#avSkinDark)" opacity="0.5"/>
+          <ellipse cx="217" cy="163" rx="5" ry="7" fill="url(#avSkinDark)" opacity="0.5"/>
+          <!-- Earring drop left -->
+          <circle cx="83" cy="175" r="4" fill="#06B6D4" opacity="0.95" filter="url(#avGlowF)"/>
+          <line x1="83" y1="172" x2="83" y2="174" stroke="#06B6D4" stroke-width="1.5"/>
+          <!-- Earring drop right -->
+          <circle cx="217" cy="175" r="4" fill="#06B6D4" opacity="0.95" filter="url(#avGlowF)"/>
+          <line x1="217" y1="172" x2="217" y2="174" stroke="#06B6D4" stroke-width="1.5"/>
+
+          <!-- ── FACE FEATURES ── -->
+          <!-- Eyebrows – elegant arched -->
+          <path d="M113,140 Q124,133 136,137" stroke="#3B1A00" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M164,137 Q176,133 187,140" stroke="#3B1A00" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+          <!-- Eyes – almond shaped -->
+          <!-- Left eye white -->
+          <ellipse cx="124" cy="155" rx="13" ry="10" fill="white"/>
+          <!-- Left iris -->
+          <circle cx="124" cy="156" r="8" fill="#2B1200"/>
+          <!-- Left pupil -->
+          <circle cx="124" cy="156" r="5" fill="#0D0600"/>
+          <!-- Left shimmer -->
+          <circle cx="127" cy="153" r="2.2" fill="white" opacity="0.88"/>
+          <circle cx="121" cy="159" r="1.2" fill="white" opacity="0.4"/>
+          <!-- Left eyelid top line -->
+          <path d="M111,149 Q124,144 137,149" stroke="#3B1A00" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <!-- Left lashes -->
+          <path d="M111,149 L109,145" stroke="#3B1A00" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M116,146 L115,142" stroke="#3B1A00" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M122,144 L122,140" stroke="#3B1A00" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M128,145 L129,141" stroke="#3B1A00" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M134,148 L136,145" stroke="#3B1A00" stroke-width="1.3" stroke-linecap="round"/>
+
+          <!-- Right eye white -->
+          <ellipse cx="176" cy="155" rx="13" ry="10" fill="white"/>
+          <!-- Right iris -->
+          <circle cx="176" cy="156" r="8" fill="#2B1200"/>
+          <!-- Right pupil -->
+          <circle cx="176" cy="156" r="5" fill="#0D0600"/>
+          <!-- Right shimmer -->
+          <circle cx="179" cy="153" r="2.2" fill="white" opacity="0.88"/>
+          <circle cx="173" cy="159" r="1.2" fill="white" opacity="0.4"/>
+          <!-- Right eyelid top line -->
+          <path d="M163,149 Q176,144 189,149" stroke="#3B1A00" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <!-- Right lashes -->
+          <path d="M163,149 L161,145" stroke="#3B1A00" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M168,146 L167,142" stroke="#3B1A00" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M174,144 L174,140" stroke="#3B1A00" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M180,145 L181,141" stroke="#3B1A00" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M186,148 L188,145" stroke="#3B1A00" stroke-width="1.3" stroke-linecap="round"/>
+
+          <!-- Nose – subtle -->
+          <path d="M147,165 Q142,178 146,183 Q150,187 154,183 Q158,178 153,165" stroke="#D4895F" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.7"/>
+
+          <!-- Cheek blush -->
+          <ellipse cx="107" cy="172" rx="15" ry="9" fill="rgba(240,120,100,0.13)"/>
+          <ellipse cx="193" cy="172" rx="15" ry="9" fill="rgba(240,120,100,0.13)"/>
+
+          <!-- Lips -->
+          <!-- Upper lip -->
+          <path d="M133,189 Q142,184 150,186 Q158,184 167,189 Q158,186 150,188 Q142,186 133,189 Z" fill="#C97070"/>
+          <!-- Lower lip -->
+          <path d="M133,189 Q150,200 167,189 Q158,196 150,197 Q142,196 133,189 Z" fill="#D88080"/>
+          <!-- Mouth line -->
+          <path d="M133,189 Q150,193 167,189" stroke="#B05060" stroke-width="0.8" fill="none"/>
+          <!-- Lip shine -->
+          <ellipse cx="150" cy="194" rx="8" ry="2.5" fill="rgba(255,255,255,0.18)"/>
+
+          <!-- ── LAPTOP ── -->
+          <!-- Laptop body (keyboard base) -->
+          <rect x="45" y="345" width="210" height="18" rx="7" fill="url(#avLaptop)" filter="url(#avShadow)"/>
+          <!-- Touchpad -->
+          <rect x="120" y="350" width="60" height="8" rx="3" fill="rgba(255,255,255,0.06)"/>
+
+          <!-- Laptop screen hinge area -->
+          <rect x="52" y="300" width="196" height="52" rx="6" fill="url(#avLaptop)"/>
+
+          <!-- Screen bezel -->
+          <rect x="58" y="305" width="184" height="42" rx="4" fill="#0D1117"/>
+
+          <!-- Screen display -->
+          <rect x="62" y="309" width="176" height="34" rx="3" fill="url(#avScreen)"/>
+
+          <!-- Code editor content -->
+          <!-- Line numbers area -->
+          <rect x="62" y="309" width="18" height="34" rx="0" fill="rgba(255,255,255,0.03)"/>
+          <text x="71" y="318" font-size="4.5" fill="rgba(255,255,255,0.2)" text-anchor="middle" font-family="monospace">1</text>
+          <text x="71" y="325" font-size="4.5" fill="rgba(255,255,255,0.2)" text-anchor="middle" font-family="monospace">2</text>
+          <text x="71" y="332" font-size="4.5" fill="rgba(255,255,255,0.2)" text-anchor="middle" font-family="monospace">3</text>
+          <text x="71" y="339" font-size="4.5" fill="rgba(255,255,255,0.2)" text-anchor="middle" font-family="monospace">4</text>
+
+          <!-- Code lines -->
+          <rect x="84" y="314" width="28" height="3.5" rx="1.5" fill="#569CD6" opacity="0.9"/>
+          <rect x="116" y="314" width="18" height="3.5" rx="1.5" fill="#CE9178" opacity="0.85"/>
+          <rect x="84" y="321" width="12" height="3.5" rx="1.5" fill="#4EC9B0" opacity="0.9"/>
+          <rect x="100" y="321" width="32" height="3.5" rx="1.5" fill="#DCDCAA" opacity="0.8"/>
+          <rect x="136" y="321" width="14" height="3.5" rx="1.5" fill="#CE9178" opacity="0.85"/>
+          <rect x="84" y="328" width="20" height="3.5" rx="1.5" fill="#C586C0" opacity="0.85"/>
+          <rect x="108" y="328" width="24" height="3.5" rx="1.5" fill="#9CDCFE" opacity="0.8"/>
+          <rect x="84" y="335" width="44" height="3.5" rx="1.5" fill="#4EC9B0" opacity="0.75"/>
+          <!-- Cursor blink -->
+          <rect x="132" y="335" width="2" height="3.5" rx="0.5" fill="white" opacity="0.8">
+            <animate attributeName="opacity" values="0.8;0;0.8" dur="1.2s" repeatCount="indefinite"/>
+          </rect>
+
+          <!-- Neural net (right side of screen) -->
+          <g opacity="0.9" filter="url(#avGlowF)">
+            <!-- Layer 1 nodes -->
+            <circle cx="198" cy="315" r="3.5" fill="#2563EB"/>
+            <circle cx="198" cy="326" r="3.5" fill="#2563EB"/>
+            <circle cx="198" cy="337" r="3.5" fill="#2563EB"/>
+            <!-- Layer 2 nodes -->
+            <circle cx="214" cy="319" r="3.5" fill="#06B6D4"/>
+            <circle cx="214" cy="331" r="3.5" fill="#06B6D4"/>
+            <!-- Layer 3 output -->
+            <circle cx="230" cy="325" r="3.5" fill="#4ADE80"/>
+            <!-- Connections L1→L2 -->
+            <line x1="201" y1="315" x2="211" y2="319" stroke="rgba(37,99,235,0.45)" stroke-width="0.8"/>
+            <line x1="201" y1="315" x2="211" y2="331" stroke="rgba(37,99,235,0.25)" stroke-width="0.8"/>
+            <line x1="201" y1="326" x2="211" y2="319" stroke="rgba(37,99,235,0.35)" stroke-width="0.8"/>
+            <line x1="201" y1="326" x2="211" y2="331" stroke="rgba(37,99,235,0.45)" stroke-width="0.8"/>
+            <line x1="201" y1="337" x2="211" y2="319" stroke="rgba(37,99,235,0.25)" stroke-width="0.8"/>
+            <line x1="201" y1="337" x2="211" y2="331" stroke="rgba(37,99,235,0.35)" stroke-width="0.8"/>
+            <!-- Connections L2→L3 -->
+            <line x1="217" y1="319" x2="227" y2="325" stroke="rgba(6,182,212,0.5)" stroke-width="0.8"/>
+            <line x1="217" y1="331" x2="227" y2="325" stroke="rgba(6,182,212,0.5)" stroke-width="0.8"/>
+          </g>
+
+          <!-- Screen top bar (window chrome) -->
+          <rect x="62" y="309" width="176" height="6" rx="0" fill="rgba(255,255,255,0.04)"/>
+          <circle cx="67" cy="312" r="1.5" fill="#FF5F57" opacity="0.8"/>
+          <circle cx="73" cy="312" r="1.5" fill="#FFBD2E" opacity="0.8"/>
+          <circle cx="79" cy="312" r="1.5" fill="#28CA41" opacity="0.8"/>
+
+          <!-- Animated scan line across screen -->
+          <rect x="62" y="309" width="176" height="1.5" fill="url(#avGlow)" opacity="0.6">
+            <animateTransform attributeName="transform" type="translate" from="0,0" to="0,34" dur="2.5s" repeatCount="indefinite"/>
+          </rect>
+
+          <!-- Bottom vignette -->
+          <rect x="0" y="360" width="300" height="40" fill="url(#avBg)" opacity="0.6"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Float badges -->
+      <div class="float-badge fb1">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        <span>AI / ML</span>
+      </div>
+      <div class="float-badge fb2">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#06B6D4" stroke-width="2.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        <span>Full Stack Dev</span>
+      </div>
+      <div class="float-badge fb3">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+        <span>Research</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="reveal-left">
+      <div class="section-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        About Me
+      </div>
+      <h2 class="section-title">Passionate about <span>AI & Innovation</span></h2>
+      <p class="section-sub" style="margin-bottom:20px;">I am a B.Tech Artificial Intelligence and Machine Learning student at SNS College of Engineering, Coimbatore. I am passionate about AI research, machine learning, full-stack development, and cloud technologies. I enjoy solving real-world problems through intelligent systems and continuously improving my technical expertise.</p>
+      <div class="about-stats">
+        <div class="stat-card"><div class="stat-num">10+</div><div class="stat-label">Certifications</div></div>
+        <div class="stat-card"><div class="stat-num">3+</div><div class="stat-label">AI Projects</div></div>
+        <div class="stat-card"><div class="stat-num">2</div><div class="stat-label">Internships</div></div>
+        <div class="stat-card"><div class="stat-num">MIT</div><div class="stat-label">Research Intern</div></div>
+      </div>
+    </div>
+    <div class="reveal-right">
+      <div class="about-card">
+        <h3 style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:18px;color:var(--text);">🎓 Education</h3>
+        <div class="edu-item">
+          <div class="edu-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <div class="edu-info">
+            <h4>SNS College of Engineering</h4>
+            <p>B.Tech Artificial Intelligence & Machine Learning</p>
+            <span>2024 – 2027</span>
+          </div>
+        </div>
+        <div class="edu-item" style="padding-top:16px;">
+          <div class="edu-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#06B6D4" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          </div>
+          <div class="edu-info">
+            <h4>Coimbatore, Tamil Nadu</h4>
+            <p>Engineering Campus — AI/ML Specialization</p>
+            <span>Currently Enrolled</span>
+          </div>
+        </div>
+        <div style="margin-top:20px;padding-top:20px;border-top:1px solid rgba(37,99,235,0.07);">
+          <h3 style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:14px;color:var(--text);">🌟 Highlights</h3>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <span class="skill-tag">AI Research</span>
+            <span class="skill-tag">Full Stack</span>
+            <span class="skill-tag">Cloud</span>
+            <span class="skill-tag">ML</span>
+            <span class="skill-tag">Problem Solving</span>
+            <span class="skill-tag">Open Source</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div style="text-align:center;max-width:600px;margin:0 auto 48px;" class="reveal">
+    <div class="section-label" style="margin:0 auto 16px;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"/><path d="M12 8v4l3 3"/></svg>
+      Skills
+    </div>
+    <h2 class="section-title">My Technical <span>Expertise</span></h2>
+    <p class="section-sub" style="margin:0 auto;">Tools, technologies and frameworks I work with to build amazing products.</p>
+  </div>
+  <div class="skills-grid reveal">
+    <div class="skill-category">
+      <div class="skill-cat-header">
+        <div class="skill-cat-icon" style="background:linear-gradient(135deg,rgba(37,99,235,0.12),rgba(6,182,212,0.12));">🐍</div>
+        <div class="skill-cat-title">Programming Languages</div>
+      </div>
+      <div class="skill-tags"><span class="skill-tag">Python</span><span class="skill-tag">C (Basic)</span></div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-header">
+        <div class="skill-cat-icon" style="background:linear-gradient(135deg,rgba(6,182,212,0.12),rgba(37,99,235,0.12));">🎨</div>
+        <div class="skill-cat-title">Frontend</div>
+      </div>
+      <div class="skill-tags"><span class="skill-tag">React</span><span class="skill-tag">Angular</span><span class="skill-tag">JavaScript</span><span class="skill-tag">HTML</span><span class="skill-tag">CSS</span></div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-header">
+        <div class="skill-cat-icon" style="background:linear-gradient(135deg,rgba(37,99,235,0.12),rgba(16,185,129,0.12));">⚙️</div>
+        <div class="skill-cat-title">Backend</div>
+      </div>
+      <div class="skill-tags"><span class="skill-tag">Flask</span><span class="skill-tag">Django</span><span class="skill-tag">Node.js</span><span class="skill-tag">Express.js</span></div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-header">
+        <div class="skill-cat-icon" style="background:linear-gradient(135deg,rgba(245,158,11,0.12),rgba(37,99,235,0.12));">🗄️</div>
+        <div class="skill-cat-title">Database</div>
+      </div>
+      <div class="skill-tags"><span class="skill-tag">MongoDB</span><span class="skill-tag">DBMS</span></div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-header">
+        <div class="skill-cat-icon" style="background:linear-gradient(135deg,rgba(6,182,212,0.12),rgba(16,185,129,0.12));">🛠️</div>
+        <div class="skill-cat-title">Tools & Platforms</div>
+      </div>
+      <div class="skill-tags"><span class="skill-tag">Git</span><span class="skill-tag">GitHub</span><span class="skill-tag">VS Code</span><span class="skill-tag">Canva</span><span class="skill-tag">Excel</span></div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-header">
+        <div class="skill-cat-icon" style="background:linear-gradient(135deg,rgba(245,158,11,0.12),rgba(37,99,235,0.12));">☁️</div>
+        <div class="skill-cat-title">Cloud & DevOps</div>
+      </div>
+      <div class="skill-tags"><span class="skill-tag">AWS</span><span class="skill-tag">DevOps Fundamentals</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERNSHIP -->
+<section id="internship">
+  <div style="text-align:center;max-width:600px;margin:0 auto 48px;" class="reveal">
+    <div class="section-label" style="margin:0 auto 16px;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+      Experience
+    </div>
+    <h2 class="section-title">My Professional <span>Journey</span></h2>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <div class="timeline-header">
+          <div>
+            <div class="timeline-title">Full Stack Development Intern</div>
+            <div class="timeline-company">🏢 Nxtlogic Solution</div>
+          </div>
+          <div class="timeline-date">August 2024</div>
+        </div>
+        <ul class="timeline-list">
+          <li>Worked on web development projects with modern tech stacks</li>
+          <li>Developed frontend and backend modules for production apps</li>
+          <li>Used React, Angular, Flask, and Django in real projects</li>
+          <li>Gained practical full-stack development experience</li>
+        </ul>
+      </div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <div class="timeline-header">
+          <div>
+            <div class="timeline-title">Research Intern</div>
+            <div class="timeline-company">🔬 Madras Institute of Technology (MIT)</div>
+          </div>
+          <div class="timeline-date">June 2025</div>
+        </div>
+        <p style="font-size:0.88rem;color:var(--primary);font-weight:600;margin-bottom:10px;">📌 Project: Fault Detection in Wastewater Treatment Plants</p>
+        <ul class="timeline-list">
+          <li>Developed IMBES-KELM-KDE model for intelligent fault detection</li>
+          <li>Improved fault prediction accuracy significantly</li>
+          <li>Applied Kernel Density Estimation for uncertainty quantification</li>
+          <li>Enhanced real-time monitoring capabilities</li>
+          <li>Enabled intelligent data-driven decision making</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div style="text-align:center;max-width:600px;margin:0 auto 48px;" class="reveal">
+    <div class="section-label" style="margin:0 auto 16px;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      Projects
+    </div>
+    <h2 class="section-title">Featured <span>Projects</span></h2>
+    <p class="section-sub" style="margin:0 auto;">A showcase of AI/ML and full-stack projects built with passion and precision.</p>
+  </div>
+  <div class="projects-grid">
+    <!-- Project 1 -->
+    <div class="project-card reveal">
+      <div class="project-card-top">
+        <div class="project-card-banner">
+          <svg width="100%" height="100%" viewBox="0 0 340 160" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="p1g" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#dbeafe"/>
+                <stop offset="100%" style="stop-color:#cffafe"/>
+              </linearGradient>
+            </defs>
+            <rect width="340" height="160" fill="url(#p1g)"/>
+            <!-- Sound waves -->
+            <g stroke="#2563EB" stroke-width="2.5" fill="none" opacity="0.6">
+              <path d="M80,80 Q90,55 100,80 Q110,105 120,80"/>
+              <path d="M65,80 Q82,40 100,80 Q118,120 135,80"/>
+              <path d="M50,80 Q75,25 100,80 Q125,135 150,80"/>
+            </g>
+            <circle cx="100" cy="80" r="18" fill="rgba(37,99,235,0.12)" stroke="#2563EB" stroke-width="2"/>
+            <circle cx="100" cy="80" r="8" fill="#2563EB"/>
+            <!-- Brain waves right -->
+            <g stroke="#06B6D4" stroke-width="1.5" fill="none" opacity="0.5">
+              <path d="M200,60 Q215,45 230,60 Q245,75 260,60"/>
+              <path d="M200,80 Q215,65 230,80 Q245,95 260,80"/>
+              <path d="M200,100 Q215,85 230,100 Q245,115 260,100"/>
+            </g>
+            <!-- AI label -->
+            <rect x="170" y="68" width="80" height="24" rx="12" fill="rgba(37,99,235,0.1)" stroke="rgba(37,99,235,0.2)" stroke-width="1"/>
+            <text x="210" y="84" font-family="Syne,sans-serif" font-size="10" font-weight="700" fill="#2563EB" text-anchor="middle">Speech AI</text>
+          </svg>
+          <div class="project-tech-badge">Python</div>
+        </div>
+      </div>
+      <div class="project-card-body">
+        <h3 class="project-title">AI-Powered Speech Therapy System</h3>
+        <p class="project-desc">Smart speech therapy integrating speech recognition and traditional therapeutic techniques to provide personalized treatment for articulation disorders.</p>
+        <div class="project-features">
+          <span class="project-feature">Speech Recognition</span>
+          <span class="project-feature">AI Analysis</span>
+          <span class="project-feature">Personalized Rec.</span>
+          <span class="project-feature">Real-time Feedback</span>
+        </div>
+      </div>
+    </div>
+    <!-- Project 2 -->
+    <div class="project-card reveal">
+      <div class="project-card-top">
+        <div class="project-card-banner">
+          <svg width="100%" height="100%" viewBox="0 0 340 160" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="p2g" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#ecfdf5"/>
+                <stop offset="100%" style="stop-color:#cffafe"/>
+              </linearGradient>
+            </defs>
+            <rect width="340" height="160" fill="url(#p2g)"/>
+            <!-- Map lines -->
+            <path d="M40,100 Q100,40 170,70 Q240,100 300,50" stroke="#06B6D4" stroke-width="2" fill="none" stroke-dasharray="5,3" opacity="0.5"/>
+            <!-- Location pins -->
+            <circle cx="170" cy="70" r="12" fill="rgba(37,99,235,0.12)" stroke="#2563EB" stroke-width="1.5"/>
+            <circle cx="170" cy="70" r="5" fill="#2563EB"/>
+            <circle cx="80" cy="90" r="8" fill="rgba(6,182,212,0.15)" stroke="#06B6D4" stroke-width="1.5"/>
+            <circle cx="80" cy="90" r="3.5" fill="#06B6D4"/>
+            <circle cx="260" cy="55" r="8" fill="rgba(6,182,212,0.15)" stroke="#06B6D4" stroke-width="1.5"/>
+            <circle cx="260" cy="55" r="3.5" fill="#06B6D4"/>
+            <!-- Compass -->
+            <circle cx="290" cy="120" r="22" fill="rgba(255,255,255,0.7)" stroke="rgba(37,99,235,0.2)" stroke-width="1.5"/>
+            <text x="290" y="115" font-family="Syne,sans-serif" font-size="7" font-weight="700" fill="#2563EB" text-anchor="middle">N</text>
+            <text x="290" y="133" font-family="Syne,sans-serif" font-size="7" font-weight="700" fill="#64748b" text-anchor="middle">S</text>
+            <text x="278" y="124" font-family="Syne,sans-serif" font-size="7" font-weight="700" fill="#64748b" text-anchor="middle">W</text>
+            <text x="302" y="124" font-family="Syne,sans-serif" font-size="7" font-weight="700" fill="#64748b" text-anchor="middle">E</text>
+            <!-- App UI hint -->
+            <rect x="40" y="38" width="80" height="30" rx="8" fill="rgba(255,255,255,0.85)" stroke="rgba(37,99,235,0.15)" stroke-width="1"/>
+            <text x="80" y="57" font-family="Syne,sans-serif" font-size="9" font-weight="700" fill="#2563EB" text-anchor="middle">Sight Seer</text>
+          </svg>
+          <div class="project-tech-badge">JavaScript</div>
+        </div>
+      </div>
+      <div class="project-card-body">
+        <h3 class="project-title">Sight Seer – Intelligent Travel Assistance</h3>
+        <p class="project-desc">Travel recommendation platform providing personalized sightseeing suggestions and travel assistance for modern explorers.</p>
+        <div class="project-features">
+          <span class="project-feature">Travel Recs.</span>
+          <span class="project-feature">Resource Info</span>
+          <span class="project-feature">Personalization</span>
+          <span class="project-feature">User-Friendly UI</span>
+        </div>
+      </div>
+    </div>
+    <!-- Project 3 -->
+    <div class="project-card reveal">
+      <div class="project-card-top">
+        <div class="project-card-banner">
+          <svg width="100%" height="100%" viewBox="0 0 340 160" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="p3g" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#eff6ff"/>
+                <stop offset="100%" style="stop-color:#dbeafe"/>
+              </linearGradient>
+            </defs>
+            <rect width="340" height="160" fill="url(#p3g)"/>
+            <!-- Data chart bars -->
+            <rect x="40" y="110" width="20" height="30" rx="4" fill="rgba(37,99,235,0.3)"/>
+            <rect x="68" y="90" width="20" height="50" rx="4" fill="rgba(37,99,235,0.45)"/>
+            <rect x="96" y="65" width="20" height="75" rx="4" fill="rgba(37,99,235,0.6)"/>
+            <rect x="124" y="80" width="20" height="60" rx="4" fill="rgba(37,99,235,0.5)"/>
+            <rect x="152" y="55" width="20" height="85" rx="4" fill="rgba(37,99,235,0.75)"/>
+            <rect x="180" y="70" width="20" height="70" rx="4" fill="rgba(6,182,212,0.6)"/>
+            <rect x="208" y="85" width="20" height="55" rx="4" fill="rgba(6,182,212,0.5)"/>
+            <!-- Alert triangle -->
+            <polygon points="270,50 250,90 290,90" fill="none" stroke="#ef4444" stroke-width="2" opacity="0.7"/>
+            <text x="270" y="82" font-family="Syne,sans-serif" font-size="14" font-weight="700" fill="#ef4444" text-anchor="middle">!</text>
+            <!-- Status badge -->
+            <rect x="220" y="28" width="90" height="22" rx="11" fill="rgba(6,182,212,0.1)" stroke="rgba(6,182,212,0.3)" stroke-width="1"/>
+            <circle cx="234" cy="39" r="4" fill="#06B6D4"/>
+            <text x="272" y="43" font-family="Syne,sans-serif" font-size="9" font-weight="700" fill="#06B6D4" text-anchor="middle">MONITORING</text>
+          </svg>
+          <div class="project-tech-badge">ML</div>
+        </div>
+      </div>
+      <div class="project-card-body">
+        <h3 class="project-title">Wastewater Treatment Fault Detection</h3>
+        <p class="project-desc">Advanced intelligent monitoring system using IMBES-KELM-KDE for fault detection and uncertainty quantification in wastewater treatment plants.</p>
+        <div class="project-features">
+          <span class="project-feature">Fault Prediction</span>
+          <span class="project-feature">KDE Estimation</span>
+          <span class="project-feature">Real-time Monitor</span>
+          <span class="project-feature">Analytics</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div style="text-align:center;max-width:600px;margin:0 auto 48px;" class="reveal">
+    <div class="section-label" style="margin:0 auto 16px;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+      Certifications
+    </div>
+    <h2 class="section-title">Verified <span>Credentials</span></h2>
+  </div>
+  <div class="certs-grid">
+    <div class="cert-card reveal"><div class="cert-icon">🏆</div><div class="cert-name">IBM Co-Creator</div><div class="cert-provider">IBM</div></div>
+    <div class="cert-card reveal"><div class="cert-icon">⚡</div><div class="cert-name">IBM Practitioner</div><div class="cert-provider">IBM</div></div>
+    <div class="cert-card reveal"><div class="cert-icon">🗄️</div><div class="cert-name">DBMS Certification</div><div class="cert-provider">Infosys Springboard</div></div>
+    <div class="cert-card reveal"><div class="cert-icon">☁️</div><div class="cert-name">AWS for DevOps</div><div class="cert-provider">Amazon Web Services</div></div>
+    <div class="cert-card reveal"><div class="cert-icon">📚</div><div class="cert-name">10+ Courses</div><div class="cert-provider">PrepInsta</div></div>
+    <div class="cert-card reveal"><div class="cert-icon">📱</div><div class="cert-name">Flutter Certification</div><div class="cert-provider">Flutter / Dart</div></div>
+    <div class="cert-card reveal"><div class="cert-icon">📄</div><div class="cert-name">Paper Presentation</div><div class="cert-provider">Academic Research</div></div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div style="text-align:center;max-width:600px;margin:0 auto 48px;" class="reveal">
+    <div class="section-label" style="margin:0 auto 16px;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+      Achievements
+    </div>
+    <h2 class="section-title">Key <span>Milestones</span></h2>
+  </div>
+  <div class="achievements-grid">
+    <div class="ach-card reveal"><div class="ach-icon">🏅</div><div class="ach-num" data-count="10">0</div><div class="ach-label">Certifications<br>& Counting</div></div>
+    <div class="ach-card reveal"><div class="ach-icon">🤖</div><div class="ach-num">3+</div><div class="ach-label">AI/ML Projects<br>Built</div></div>
+    <div class="ach-card reveal"><div class="ach-icon">💼</div><div class="ach-num">2</div><div class="ach-label">Professional<br>Internships</div></div>
+    <div class="ach-card reveal"><div class="ach-icon">🔬</div><div class="ach-num">MIT</div><div class="ach-label">Research Experience<br>Madras Institute</div></div>
+  </div>
+</section>
+
+
+<!-- CONTACT -->
+<section id="contact">
+  <div style="text-align:center;max-width:600px;margin:0 auto 48px;" class="reveal">
+    <div class="section-label" style="margin:0 auto 16px;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      Contact
+    </div>
+    <h2 class="section-title">Let's <span>Connect</span></h2>
+    <p class="section-sub" style="margin:0 auto;">Have a project in mind? Let's build something amazing together.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info reveal-left">
+      <div class="contact-info-item">
+        <div class="contact-info-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div class="contact-info-text">
+          <h4>Email</h4>
+          <a href="mailto:Sugisha31@gmail.com">Sugisha31@gmail.com</a>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-info-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.59 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.37a16 16 0 0 0 6 6l1.06-1.06a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <div class="contact-info-text">
+          <h4>Phone</h4>
+          <a href="tel:+919345448802">+91 9345448802</a>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-info-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </div>
+        <div class="contact-info-text">
+          <h4>LinkedIn</h4>
+          <a href="https://www.linkedin.com/in/sri-sugisha/" target="_blank" rel="noopener">linkedin.com/in/sri-sugisha</a>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-info-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        </div>
+        <div class="contact-info-text">
+          <h4>GitHub</h4>
+          <a href="https://github.com/srisugisha" target="_blank" rel="noopener">github.com/srisugisha</a>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-info-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#06B6D4" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <div class="contact-info-text">
+          <h4>LeetCode</h4>
+          <a href="https://leetcode.com/u/sri_sugisha_/" target="_blank" rel="noopener">leetcode.com/u/sri_sugisha_</a>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form reveal-right">
+      <h3 style="font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;margin-bottom:22px;color:var(--text);">Send a Message</h3>
+      <div class="form-row">
+        <div class="form-group"><label>Your Name</label><input type="text" placeholder="John Doe" id="c-name"/></div>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="john@example.com" id="c-email"/></div>
+      </div>
+      <div class="form-group"><label>Subject</label><input type="text" placeholder="Project Collaboration, Internship, etc." id="c-subject"/></div>
+      <div class="form-group"><label>Message</label><textarea rows="5" placeholder="Tell me about your project or opportunity..." id="c-message"></textarea></div>
+      <button class="btn-primary" style="width:100%;justify-content:center;" onclick="sendMessage()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        Send Message
+      </button>
+      <div class="form-success" id="formSuccess">✅ Thank you! I'll get back to you soon.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div style="font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;background:linear-gradient(90deg,#60a5fa,#22d3ee);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Sri Sugisha K</div>
+      <p>AI & ML Engineer passionate about building intelligent systems and full-stack applications that solve real-world problems.</p>
+      <div class="footer-socials">
+        <a href="https://www.linkedin.com/in/sri-sugisha/" target="_blank" rel="noopener" class="footer-social">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="https://github.com/srisugisha" target="_blank" rel="noopener" class="footer-social">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        </a>
+        <a href="https://leetcode.com/u/sri_sugisha_/" target="_blank" rel="noopener" class="footer-social">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16.102 17.93l-2.697 2.607c-.466.467-1.111.662-1.823.662s-1.357-.195-1.823-.662l-4.832-4.832c-.467-.467-.702-1.15-.702-1.863s.235-1.357.702-1.824l4.917-4.917c.467-.466 1.111-.666 1.823-.666s1.357.2 1.823.666l2.697 2.606c.514.515 1.365.497 1.9-.038.535-.536.553-1.387.039-1.901l-2.609-2.519c-.93-.93-2.143-1.44-3.429-1.44-1.286 0-2.5.51-3.43 1.44l-4.917 4.916C.412 10.455 0 11.6 0 12.887c0 1.286.412 2.43 1.163 3.181l4.916 4.917C7.01 21.95 8.155 22.4 9.44 22.4c1.287 0 2.431-.45 3.181-1.201l2.697-2.607c.514-.514.496-1.365-.039-1.9s-1.386-.553-1.9-.039z"/></svg>
+        </a>
+        <a href="mailto:Sugisha31@gmail.com" class="footer-social">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul class="footer-links">
+        <li><a href="#about">About Me</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#internship">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Get In Touch</h4>
+      <ul class="footer-links">
+        <li><a href="mailto:Sugisha31@gmail.com">Sugisha31@gmail.com</a></li>
+        <li><a href="tel:+919345448802">+91 9345448802</a></li>
+        <li><a href="https://www.linkedin.com/in/sri-sugisha/" target="_blank" rel="noopener">LinkedIn Profile</a></li>
+        <li><a href="https://github.com/srisugisha" target="_blank" rel="noopener">GitHub Profile</a></li>
+        <li><a href="https://leetcode.com/u/sri_sugisha_/" target="_blank" rel="noopener">LeetCode Profile</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 Sri Sugisha K. All Rights Reserved. | Built with ❤️ for AI & Innovation
+  </div>
+</footer>
+
+<script>
+// ===== LOADER =====
+window.addEventListener('load',()=>{
+  setTimeout(()=>{document.getElementById('loader').classList.add('done');},900);
+});
+
+// ===== NAV =====
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>40);
+});
+function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open');}
+function closeMenu(){document.getElementById('mobileMenu').classList.remove('open');}
+window.addEventListener('click',e=>{if(!e.target.closest('nav')&&!e.target.closest('#mobileMenu'))closeMenu();});
+
+// ===== PARTICLES =====
+(function(){
+  const canvas=document.getElementById('particles-canvas');
+  const ctx=canvas.getContext('2d');
+  let particles=[];
+  function resize(){canvas.width=canvas.offsetWidth;canvas.height=canvas.offsetHeight;}
+  resize();
+  window.addEventListener('resize',resize);
+  for(let i=0;i<55;i++)particles.push({
+    x:Math.random()*canvas.width,y:Math.random()*canvas.height,
+    vx:(Math.random()-0.5)*0.4,vy:(Math.random()-0.5)*0.4,
+    r:Math.random()*2.5+1,
+    color:Math.random()>0.5?'rgba(37,99,235,':'rgba(6,182,212,',
+    alpha:Math.random()*0.4+0.1
+  });
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p=>{
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=p.color+p.alpha+')';
+      ctx.fill();
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>canvas.width)p.vx*=-1;
+      if(p.y<0||p.y>canvas.height)p.vy*=-1;
+    });
+    // draw lines between close particles
+    for(let i=0;i<particles.length;i++){
+      for(let j=i+1;j<particles.length;j++){
+        const dx=particles[i].x-particles[j].x,dy=particles[i].y-particles[j].y;
+        const dist=Math.sqrt(dx*dx+dy*dy);
+        if(dist<100){
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x,particles[i].y);
+          ctx.lineTo(particles[j].x,particles[j].y);
+          ctx.strokeStyle=`rgba(37,99,235,${0.06*(1-dist/100)})`;
+          ctx.lineWidth=0.7;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ===== TYPING EFFECT =====
+(function(){
+  const texts=['AI & ML Engineer','Full Stack Developer','AI Research Enthusiast','Problem Solver'];
+  let i=0,j=0,deleting=false;
+  const el=document.getElementById('typingText');
+  function type(){
+    const current=texts[i];
+    if(!deleting){
+      el.textContent=current.substring(0,j+1);
+      j++;
+      if(j===current.length){setTimeout(()=>{deleting=true;setTimeout(type,80);},1800);return;}
+    } else {
+      el.textContent=current.substring(0,j-1);
+      j--;
+      if(j===0){deleting=false;i=(i+1)%texts.length;}
+    }
+    setTimeout(type,deleting?60:100);
+  }
+  type();
+})();
+
+// ===== SCROLL REVEAL =====
+(function(){
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+  },{threshold:0.12});
+  document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>{
+    obs.observe(el);
+    el.style.transitionDelay=(Math.random()*0.15)+'s';
+  });
+})();
+
+// ===== COUNTER ANIMATION =====
+(function(){
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const el=e.target,target=parseInt(el.dataset.count);
+        if(!target)return;
+        let count=0;
+        const inc=target/40;
+        const interval=setInterval(()=>{
+          count=Math.min(count+inc,target);
+          el.textContent=Math.floor(count)+(count>=target?'+':'');
+          if(count>=target)clearInterval(interval);
+        },30);
+        obs.unobserve(el);
+      }
+    });
+  },{threshold:0.5});
+  document.querySelectorAll('[data-count]').forEach(el=>obs.observe(el));
+})();
+
+// ===== CONTACT FORM =====
+function sendMessage(){
+  const name=document.getElementById('c-name').value;
+  const email=document.getElementById('c-email').value;
+  const subject=document.getElementById('c-subject').value;
+  const message=document.getElementById('c-message').value;
+  if(!name||!email||!message){alert('Please fill in all required fields.');return;}
+  const mailtoLink=`mailto:Sugisha31@gmail.com?subject=${encodeURIComponent(subject||'Portfolio Contact - '+name)}&body=${encodeURIComponent('Name: '+name+'\nEmail: '+email+'\n\nMessage:\n'+message)}`;
+  window.location.href=mailtoLink;
+  document.getElementById('formSuccess').style.display='block';
+  document.getElementById('c-name').value='';
+  document.getElementById('c-email').value='';
+  document.getElementById('c-subject').value='';
+  document.getElementById('c-message').value='';
+  setTimeout(()=>{document.getElementById('formSuccess').style.display='none';},4000);
+}
+
+// ===== STAGGER REVEAL DELAYS =====
+document.querySelectorAll('.skill-category').forEach((el,i)=>{el.style.transitionDelay=(i*0.07)+'s';});
+document.querySelectorAll('.cert-card').forEach((el,i)=>{el.style.transitionDelay=(i*0.06)+'s';});
+document.querySelectorAll('.project-card').forEach((el,i)=>{el.style.transitionDelay=(i*0.1)+'s';});
+</script>
+</body>
+</html>
